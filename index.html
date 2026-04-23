@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ AI Face Beauty Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/face-landmarks-detection"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh"></script>
+</head>
+<body>
+    <!-- Privacy Consent Modal -->
+    <div id="consentModal" class="modal active">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🔒 Privacy First</h2>
+                <button class="close-btn" onclick="closeConsent()">&times;</button>
+            </div>
+            <p>We analyze your photo locally in your browser. <strong>No images are stored or sent to servers.</strong></p>
+            <div class="consent-buttons">
+                <button class="btn-primary" onclick="acceptConsent()">✅ Accept & Continue</button>
+                <button class="btn-secondary" onclick="closeConsent()">❌ Decline</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div class="app-container" id="mainApp">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">
+                    ✨ AI Face Beauty Analyzer
+                </h1>
+                <button class="theme-toggle" onclick="toggleTheme()">
+                    <span class="sun">☀️</span>
+                    <span class="moon">🌙</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Upload Section -->
+        <section id="uploadSection" class="upload-section">
+            <div class="upload-content">
+                <div class="upload-info">
+                    <div class="upload-icon">✨</div>
+                    <h2>Upload or Scan Your Face</h2>
+                    <p>Get instant personalized beauty recommendations</p>
+                </div>
+                
+                <div class="upload-options">
+                    <div class="upload-option" onclick="openFileInput()">
+                        <div class="upload-icon-large">📁</div>
+                        <h3>Upload Photo</h3>
+                        <p>Drag & drop or click</p>
+                        <input type="file" id="fileInput" accept="image/*" style="display:none;">
+                    </div>
+                    
+                    <div class="upload-option" onclick="startCamera()">
+                        <div class="upload-icon-large">📸</div>
+                        <h3>Live Camera</h3>
+                        <p>Real-time analysis</p>
+                    </div>
+                </div>
+
+                <!-- Preview Image -->
+                <div id="previewContainer" class="preview-container" style="display:none;">
+                    <img id="previewImg" alt="Preview">
+                    <button class="btn-remove" onclick="removeImage()">❌ Remove</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Loading -->
+        <section id="loadingSection" class="loading-section" style="display:none;">
+            <div class="loading-content">
+                <div class="spinner"></div>
+                <p id="loadingText">🔍 Analyzing your beautiful face...</p>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="resultsSection" class="results-section" style="display:none;">
+            <div class="results-container">
+                <!-- Results will be populated by JavaScript -->
+            </div>
+            <div class="results-actions">
+                <button class="btn-primary" onclick="newAnalysis()">🔄 New Analysis</button>
+                <button class="btn-secondary" onclick="downloadReport()">💾 Save Report</button>
+            </div>
+        </section>
+
+        <!-- Camera Modal -->
+        <div id="cameraModal" class="camera-modal">
+            <div class="camera-container">
+                <video id="video" autoplay playsinline></video>
+                <canvas id="cameraCanvas" style="display:none;"></canvas>
+                <div class="camera-controls">
+                    <button class="btn-camera" onclick="capturePhoto()">📸 Capture</button>
+                    <button class="btn-close" onclick="closeCamera()">❌ Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
